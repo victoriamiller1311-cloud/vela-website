@@ -1,4 +1,4 @@
-/* Véla Art House: cursor glow, candle reveal, entrance, film controls, cookies, forms */
+/* Véla Art House: candle reveal, entrance, film controls, cookies, forms */
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -62,15 +62,6 @@
       b.setAttribute("data-on", on ? "1" : "0"); b.textContent = on ? "Dim the room" : "Light the room";
     });
   });
-
-  /* soft glow that follows the finger on touch screens */
-  if (window.matchMedia("(pointer: coarse)").matches) {
-    var glow = document.createElement("div"); glow.className = "glow"; glow.setAttribute("aria-hidden", "true"); document.body.appendChild(glow);
-    var move = function (e) { var t = e.touches[0]; glow.style.transform = "translate(" + t.clientX + "px," + t.clientY + "px)"; glow.classList.add("on"); };
-    document.addEventListener("touchstart", move, { passive: true });
-    document.addEventListener("touchmove", move, { passive: true });
-    document.addEventListener("touchend", function () { glow.classList.remove("on"); }, { passive: true });
-  }
 
   /* cookie consent. Optional scripts (none today) belong in loadOptional() only. */
   var banner = $(".cookie");
