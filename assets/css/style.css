@@ -570,3 +570,30 @@ h1,h2,h3,.names a{font-variant-numeric:lining-nums}
  .lights-art{width:min(100%,calc(100svh - var(--head) - 350px));min-width:190px}
  .lights-txt h2{font-size:42px;margin-bottom:8px}.lights-txt .eyebrow{margin-bottom:8px}.lights-txt p{font-size:15px;line-height:1.5}.lights-txt .links{margin-top:12px}
 }
+
+/* ===== artwork pages: a lit wall and a wall label ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.wk-room{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.8fr);gap:clamp(28px,5vw,90px);align-items:center;min-height:calc(100svh - var(--head) - 64px);padding:clamp(32px,4vw,64px) var(--pad);background:radial-gradient(ellipse at 36% 38%,#fff 0,#f1f1f1 46%,#d9d9d9 100%)}
+.wk-pic{display:flex;justify-content:center}.wk-pic .zoom{width:auto;max-width:100%}
+.wk-pic .zoom img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - var(--head) - 150px);border:solid #0a0a0a;border-width:clamp(8px,.9vw,14px);padding:clamp(12px,1.8vw,30px);background:#fff;box-shadow:0 50px 70px -34px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.18)}
+.wk-label{background:#fff;padding:clamp(24px,2.4vw,40px);box-shadow:0 10px 26px -12px rgba(0,0,0,.35);align-self:center}
+.wk-label .who{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}.wk-label .who a{text-decoration:none}
+.wk-label h1{font-size:clamp(34px,3.2vw,54px);line-height:1.04;letter-spacing:-.018em;margin-bottom:18px}
+.wk-facts{color:var(--mute);font-size:15px;line-height:1.6}.wk-price{font-family:var(--serif);font-style:italic;font-size:23px;margin-top:16px}
+.wk-label .acts2{margin-top:22px!important}.wk-label .btn{width:100%}
+.wk-nav{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:0 var(--pad);background:#000;color:#fff;font-size:14px;font-weight:600}
+.wk-nav a{text-decoration:none;min-height:48px;display:inline-flex;align-items:center;gap:8px}.wk-nav a:hover{text-decoration:underline}
+.wk-wall .room{width:100%;max-width:1200px;height:auto;margin:0 auto;border:1px solid var(--line)}.note2{color:var(--mute);font-size:14px;margin:16px auto 0;max-width:1200px}
+.stepgrid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,44px);counter-reset:s}
+.stepgrid li{counter-increment:s;border-top:1px solid #000;padding-top:18px}.stepgrid li::before{content:counter(s,upper-roman);font-family:var(--serif);font-size:22px;color:var(--mute)}
+.stepgrid h3{font-size:34px;margin:6px 0 12px}.stepgrid p{color:var(--mute);font-size:16px}
+.cap .wt a{text-decoration:none}.cap .wt a:hover{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:900px){
+ .wk-room{grid-template-columns:1fr;min-height:0;padding-top:28px;padding-bottom:36px}.wk-pic .zoom img{max-height:none}.stepgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){.stepgrid{grid-template-columns:1fr}.wk-nav span{display:none}.wk-nav a{min-width:48px;justify-content:center}.wk-nav a:first-child::after{content:"Previous"}.wk-nav a:last-child::before{content:"Next"}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* the Chagall already carries its own white mount */
+.noir-pic img{padding:clamp(6px,1vw,14px)}
