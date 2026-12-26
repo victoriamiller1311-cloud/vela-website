@@ -102,20 +102,23 @@
   if (film) {
     var video = $("video", film);
     var btn = { play: $('[data-film="play"]', film), sound: $('[data-film="sound"]', film), full: $('[data-film="full"]', film) };
-    if (window.matchMedia("(max-aspect-ratio: 4/5)").matches) { video.poster = video.dataset.posterMobile; video.src = video.dataset.srcMobile; }
-    else video.src = video.dataset.src;
+    video.poster = window.matchMedia("(max-aspect-ratio: 4/5)").matches ? video.dataset.posterMobile : video.dataset.poster;
+    var srcFor = window.matchMedia("(max-aspect-ratio: 4/5)").matches ? video.dataset.srcMobile : video.dataset.src;
     var userPaused = reduced;
     var sync = function () { var p = video.paused; film.classList.toggle("paused", p); btn.play.setAttribute("aria-label", p ? "Play film" : "Pause film"); };
-    var play = function () { var p = video.play(); if (p) p.catch(sync); };
+    var play = function () { if (!video.src) video.src = srcFor; var p = video.play(); if (p) p.catch(sync); };
     video.addEventListener("play", sync); video.addEventListener("pause", sync);
-    video.muted = true; if (!reduced) play(); sync();
+    video.muted = true; sync();
+    /* the film waits until the page itself has arrived */
+    var begin = function () { if (!reduced && !userPaused) play(); };
+    if (document.readyState === "complete") begin(); else window.addEventListener("load", begin);
     btn.play.addEventListener("click", function () {
       if (video.paused) { userPaused = false; play(); }
       else { userPaused = true; video.pause(); }
     });
     var setSound = function (on) {
       btn.sound.setAttribute("aria-pressed", on); btn.sound.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-      video.muted = !on; if (on) { video.volume = 1; userPaused = false; var p = video.play(); if (p) p.catch(function () { video.muted = true; setSound(false); play(); }); }
+      video.muted = !on; if (on) { if (!video.src) video.src = srcFor; video.volume = 1; userPaused = false; var p = video.play(); if (p) p.catch(function () { video.muted = true; setSound(false); play(); }); }
     };
     btn.sound.addEventListener("click", function () { setSound(btn.sound.getAttribute("aria-pressed") !== "true"); });
     btn.full.addEventListener("click", function () {
@@ -125,7 +128,7 @@
     });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
       if (!en[0].isIntersecting) video.pause();
-      else if (!userPaused) play();
+      else if (!userPaused && document.readyState === "complete") play();
     }, { threshold: 0.15 }).observe(film);
   }
 
@@ -262,7 +265,7 @@
   }
   function show(k) {
     i = (k + list.length) % list.length; var d = list[i].dataset, im = box.querySelector("img");
-    im.src = d.zoom; im.alt = d.title + " by " + d.artistName + (d.zoom.indexOf("-glow.jpg") > 0 ? ", glowing in the dark" : "");
+    im.src = d.zoom; im.alt = d.title + " by " + d.artistName + (d.zoom.indexOf("-glow-") > 0 ? ", glowing in the dark" : "");
     box.querySelector("h2").textContent = d.title; box.querySelector(".v-who").textContent = d.artistName; box.querySelector(".v-sub").textContent = d.sub;
     box.querySelector(".v-enq").href = d.enq; box.querySelector(".v-count").textContent = (i + 1) + " / " + list.length;
   }
@@ -290,4 +293,26 @@ document.addEventListener("click", function (e) { if (e.target.closest("[data-en
   });
   function drift() { if (!seen) return; if (performance.now() - hand > 3000) { s += 0.008; light(0.5 + Math.sin(s) * 0.42, 0.42 + Math.sin(s * 0.7) * 0.36); } requestAnimationFrame(drift); }
   new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !seen) { seen = true; drift(); } else if (!v) seen = false; }).observe(room);
+})();
+
+/* room pictures load only as they come near the screen */
+(function () {
+  var pics = document.querySelectorAll("image[data-href]"); if (!pics.length) return;
+  var put = function (i) { i.setAttribute("href", i.getAttribute("data-href")); i.removeAttribute("data-href"); };
+  if (!("IntersectionObserver" in window)) { pics.forEach(put); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.querySelectorAll("image[data-href]").forEach(put); } }); }, { rootMargin: "700px" });
+  pics.forEach(function (i) { io.observe(i.ownerSVGElement); });
+  window.addEventListener("beforeprint", function () { document.querySelectorAll("image[data-href]").forEach(put); });
+})();
+
+/* fetch the next page as soon as a finger touches its link (Safari has no speculation rules) */
+(function () {
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var done = {}, go = function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin) return;
+    var u = a.href.split("#")[0]; if (done[u] || u === location.href.split("#")[0]) return; done[u] = 1;
+    fetch(u, { credentials: "same-origin" }).catch(function () {});
+  };
+  document.addEventListener("touchstart", go, { passive: true, capture: true }); document.addEventListener("mouseover", go, { passive: true });
 })();
