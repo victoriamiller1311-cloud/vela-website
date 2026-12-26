@@ -100,7 +100,7 @@
   /* film */
   var film = $(".film");
   if (film) {
-    var video = $("video", film), audio = $("audio", film);
+    var video = $("video", film);
     var btn = { play: $('[data-film="play"]', film), sound: $('[data-film="sound"]', film), full: $('[data-film="full"]', film) };
     if (window.matchMedia("(max-aspect-ratio: 4/5)").matches) { video.poster = video.dataset.posterMobile; video.src = video.dataset.srcMobile; }
     else video.src = video.dataset.src;
@@ -110,12 +110,12 @@
     video.addEventListener("play", sync); video.addEventListener("pause", sync);
     video.muted = true; if (!reduced) play(); sync();
     btn.play.addEventListener("click", function () {
-      if (video.paused) { userPaused = false; play(); if (btn.sound.getAttribute("aria-pressed") === "true") audio.play().catch(function () {}); }
-      else { userPaused = true; video.pause(); audio.pause(); }
+      if (video.paused) { userPaused = false; play(); }
+      else { userPaused = true; video.pause(); }
     });
     var setSound = function (on) {
       btn.sound.setAttribute("aria-pressed", on); btn.sound.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-      if (on) { audio.volume = 0.7; audio.play().catch(function () { setSound(false); }); } else audio.pause();
+      video.muted = !on; if (on) { video.volume = 1; userPaused = false; var p = video.play(); if (p) p.catch(function () { video.muted = true; setSound(false); play(); }); }
     };
     btn.sound.addEventListener("click", function () { setSound(btn.sound.getAttribute("aria-pressed") !== "true"); });
     btn.full.addEventListener("click", function () {
@@ -124,8 +124,8 @@
       else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
     });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) { video.pause(); audio.pause(); }
-      else { if (!userPaused) play(); if (btn.sound.getAttribute("aria-pressed") === "true" && !userPaused) audio.play().catch(function () {}); }
+      if (!en[0].isIntersecting) video.pause();
+      else if (!userPaused) play();
     }, { threshold: 0.15 }).observe(film);
   }
 
