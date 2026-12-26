@@ -156,6 +156,25 @@
     });
   });
 
+  /* journal: topics, and twelve articles at a time */
+  var jm = $("[data-jmore]");
+  if (jm) {
+    var jf = "all", jn = 12, jc = $$("#articles .jcard");
+    try { var sv = JSON.parse(history.state && history.state.j || "null"); if (sv) { jf = sv[0]; jn = sv[1]; } } catch (e) {}
+    var jdraw = function () {
+      var m = jc.filter(function (c) { return jf === "all" || c.dataset.cat === jf; });
+      jc.forEach(function (c) { var i = m.indexOf(c); c.hidden = i < 0 || i >= jn; });
+      $$("[data-jfilter]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.jfilter === jf); });
+      jm.hidden = m.length <= jn;
+      $(".jcount").textContent = "Showing " + Math.min(jn, m.length) + " of " + m.length + " articles";
+      try { history.replaceState({ j: JSON.stringify([jf, jn]) }, ""); } catch (e) {}
+      return m;
+    };
+    $$("[data-jfilter]").forEach(function (b) { b.addEventListener("click", function () { jf = b.dataset.jfilter; jn = 12; jdraw(); }); });
+    jm.addEventListener("click", function () { var from = jn; jn += 12; var n = jdraw()[from]; if (n) $("a", n).focus({ preventScroll: true }); });
+    jdraw();
+  }
+
   /* forms open the visitor's own email app */
   var q = new URLSearchParams(location.search).get("work"), field = $("#f-work");
   if (q && field) field.value = q.slice(0, 200);
