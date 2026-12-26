@@ -156,6 +156,19 @@
     });
   });
 
+  /* light in the dark: a slow light crosses the painting and follows the hand */
+  $$(".phead.lit").forEach(function (h) {
+    var g = $(".glow", h), last = 0, t = 0, seen = true;
+    var at = function (x, y) { g.style.setProperty("--mx", x + "%"); g.style.setProperty("--my", y + "%"); };
+    var to = function (e) { var r = g.getBoundingClientRect(); last = Date.now(); at((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); };
+    h.addEventListener("pointermove", to, { passive: true }); h.addEventListener("pointerdown", to, { passive: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(g);
+    (function go() { t += 0.006; if (seen && Date.now() - last > 2600) at(52 + Math.sin(t) * 26, 46 + Math.sin(t * 0.8) * 24); requestAnimationFrame(go); })();
+  });
+  if (window.IntersectionObserver) { var qo = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) x.target.classList.add("on"); }); }, { threshold: 0.25 }); $$(".qband").forEach(function (q) { qo.observe(q); }); }
+  else $$(".qband").forEach(function (q) { q.classList.add("on"); });
+
   /* journal: topics, and twelve articles at a time */
   var jm = $("[data-jmore]");
   if (jm) {
