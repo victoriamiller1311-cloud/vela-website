@@ -157,8 +157,8 @@
   });
 
   /* light in the dark: a slow light crosses the painting and follows the hand */
-  $$(".phead.lit").forEach(function (h) {
-    var g = $(".glow", h), last = 0, t = 0, seen = true;
+  $$(".phead.lit, .salon").forEach(function (h) {
+    var g = $(".glow", h) || h, last = 0, t = 0, seen = true;
     var at = function (x, y) { g.style.setProperty("--mx", x + "%"); g.style.setProperty("--my", y + "%"); };
     var to = function (e) { var r = g.getBoundingClientRect(); last = Date.now(); at((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); };
     h.addEventListener("pointermove", to, { passive: true }); h.addEventListener("pointerdown", to, { passive: true });

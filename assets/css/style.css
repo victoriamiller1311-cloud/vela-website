@@ -642,3 +642,13 @@ h1,h2,h3,.names a{font-variant-numeric:lining-nums}
 }
 @media (prefers-reduced-motion:no-preference){.qband img{transform:scale(1.08);transition:transform 9s ease-out,filter 2.5s ease;filter:brightness(.45)}.qband.on img{transform:none;filter:brightness(.82)}}
 .phead.lit+section:not(.chips):not(.stmt):not(.story){padding-top:clamp(52px,6vw,96px)}
+
+.salon{--mx:62%;--my:40%;position:relative;overflow:hidden;background:#0b0b0b;color:#fff;min-height:min(92vh,900px);display:flex;align-items:flex-end;isolation:isolate}
+.sw{position:absolute;inset:0;background:url(../light/wall.webp) center/cover no-repeat;z-index:-2}
+.sw-b{filter:grayscale(1) brightness(.34)}
+.sw-c{-webkit-mask:radial-gradient(circle 25vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 40%,transparent 74%);mask:radial-gradient(circle 25vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 40%,transparent 74%)}
+.salon::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.45) 42%,transparent 66%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%)}
+.salon-in{padding:120px var(--pad) clamp(44px,5vw,84px);max-width:900px}.salon h1{font-size:clamp(56px,8.4vw,140px);line-height:.92;letter-spacing:-.02em;margin:10px 0 22px;text-shadow:0 0 44px #000}.salon .lead{font-size:clamp(18px,1.5vw,23px);line-height:1.5;max-width:28em;text-shadow:0 0 16px #000,0 0 6px #000}.salon .acts2{margin-top:30px}
+.jbody h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.4vw,36px);line-height:1.15;letter-spacing:0;text-transform:none}
+@media(max-width:900px){.sw{background-image:url(../light/wall-m.webp);background-position:center top}.salon{min-height:min(88vh,800px)}.salon::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 26%,rgba(0,0,0,.55) 58%,transparent 82%)}.sw-c{-webkit-mask:radial-gradient(circle 21vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 45%,transparent 78%);mask:radial-gradient(circle 21vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 45%,transparent 78%)}}
+.agrid.one{display:block;background:#0a0a0a;margin:0;padding:clamp(28px,4vw,64px)}.agrid.one .acard{max-width:460px;margin:0 auto;color:#fff}.agrid.one .acard img{width:100%;height:auto;max-height:none;object-fit:contain}.agrid.one .acard :is(h2,h3,p,a){color:#fff}
