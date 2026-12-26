@@ -654,3 +654,16 @@ h1,h2,h3,.names a{font-variant-numeric:lining-nums}
 .jbody h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.4vw,36px);line-height:1.15;letter-spacing:0;text-transform:none}
 @media(max-width:900px){.sw{background-image:url(../light/wall-m.webp);background-position:center top}.salon{min-height:min(88vh,800px)}.salon::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 26%,rgba(0,0,0,.55) 58%,transparent 82%)}.sw-c{-webkit-mask:radial-gradient(circle 21vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 45%,transparent 78%);mask:radial-gradient(circle 21vmax at var(--mx) var(--my),#000 0,rgba(0,0,0,.9) 45%,transparent 78%)}}
 .agrid.one{display:block;background:#0a0a0a;margin:0;padding:clamp(28px,4vw,64px)}.agrid.one .acard{max-width:460px;margin:0 auto;color:#fff}.agrid.one .acard img{width:100%;height:auto;max-height:none;object-fit:contain}.agrid.one .acard :is(h2,h3,p,a){color:#fff}
+
+/* the Chagall, drawn in light behind the drawing: a faint outline, brighter where the light falls */
+.ch-room{position:relative;overflow:hidden;isolation:isolate}
+.ch-room>*{position:relative;z-index:1}
+.chlines{position:absolute!important;z-index:0!important;top:-5%;right:-7vw;height:112%;aspect-ratio:900/1305;transform:rotate(-4deg);pointer-events:none}
+.chink{position:absolute;inset:0;background:url(../light/chagall-lines.webp) center/contain no-repeat}
+.chink.base{opacity:.17}
+.chink.lit{opacity:.95;-webkit-mask:radial-gradient(circle 34vmax at var(--mx,70%) var(--my,30%),#000 0,rgba(0,0,0,.5) 45%,transparent 75%);mask:radial-gradient(circle 34vmax at var(--mx,70%) var(--my,30%),#000 0,rgba(0,0,0,.5) 45%,transparent 75%)}
+@media (max-width:900px){.chlines{top:-3%;right:auto;left:50%;height:auto;width:150%;transform:translateX(-50%) rotate(-4deg)}.chink.lit{-webkit-mask-image:radial-gradient(circle 62vmin at var(--mx,70%) var(--my,30%),#000 0,rgba(0,0,0,.5) 45%,transparent 78%);mask-image:radial-gradient(circle 62vmin at var(--mx,70%) var(--my,30%),#000 0,rgba(0,0,0,.5) 45%,transparent 78%)}}
+.ahero.ch-room{background:radial-gradient(ellipse at 72% 45%,#2b2b2b 0,#0c0c0c 48%,#000 78%);color:#fff}
+.ahero.ch-room a{color:#fff}.ahero.ch-room .lead{color:#d6d6d6}.ahero.ch-room figcaption{color:#bdbdbd}
+.ahero.ch-room .ahero-img .zoom img{box-shadow:0 0 0 1px #4a4a4a,0 50px 90px -20px #000}
+@media (max-width:900px){.chink.lit{opacity:.6}}

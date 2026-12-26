@@ -277,3 +277,17 @@
 })();
 /* the film starts from Philippe de Kraan's painting as the visitor steps in */
 document.addEventListener("click", function (e) { if (e.target.closest("[data-enter]")) { var v = document.querySelector(".film video"); if (v) { try { v.currentTime = 0; } catch (x) {} } } });
+
+/* the light on the Chagall outline follows the pointer, and drifts by itself on phones */
+(function () {
+  var room = document.querySelector(".ch-room"); if (!room) return;
+  var L = room.querySelector(".chlines"), hand = -1e4, seen = false, s = 0;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function light(x, y) { L.style.setProperty("--mx", x * 100 + "%"); L.style.setProperty("--my", y * 100 + "%"); }
+  room.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var r = L.getBoundingClientRect(); hand = performance.now(); light((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  function drift() { if (!seen) return; if (performance.now() - hand > 3000) { s += 0.008; light(0.5 + Math.sin(s) * 0.42, 0.42 + Math.sin(s * 0.7) * 0.36); } requestAnimationFrame(drift); }
+  new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !seen) { seen = true; drift(); } else if (!v) seen = false; }).observe(room);
+})();
